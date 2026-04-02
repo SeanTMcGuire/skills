@@ -1,0 +1,15 @@
+# Eval run outputs (generated artifacts, not source)
+*-workspace/
+iteration-*/
+benchmark.json
+grading.json
+timing.json
+*.html
+review-*.html
+
+# Packaged skill files (built artifacts)
+*.skill
+
+# OS
+.DS_Store
+Thumbs.db

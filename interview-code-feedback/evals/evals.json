@@ -1,0 +1,70 @@
+{
+  "skill_name": "interview-code-feedback",
+  "notes": "Both evals use the same unbounded knapsack problem (findMinimumPlansForBandwidth) in Java. Eval 1a/1b use a weaker submission (no input validation, misleading loop bound expression) â€” 1a tests that the skill stops to ask about constraints, 1b tests the full scorecard assuming the user responded with no constraints. Eval 2 uses a stronger submission (better naming, validation comment, cleaner loop) where the skill should proceed directly without asking.",
+  "evals": [
+    {
+      "id": "1a",
+      "prompt": "/interview-code-feedback\n\nclass Result {\n    /*\n     * Complete the 'findMinimumPlansForBandwidth' function below.\n     *\n     * The function is expected to return an INTEGER.\n     * The function accepts following parameters:\n     *  1. INTEGER_ARRAY planSizes\n     *  2. INTEGER targetBandwidth\n     */\n\n    public static int findMinimumPlansForBandwidth(List<Integer> planSizes, int targetBandwidth) {\n        int[] dp = new int[targetBandwidth + 1];\n        Arrays.fill(dp, Integer.MAX_VALUE);\n        dp[0] = 0;\n        \n        for (int i = Collections.min(planSizes); i <= targetBandwidth; ++i) {\n            for (int j : planSizes) {\n                if (i - j >= 0 && dp[i - j] != Integer.MAX_VALUE) {\n                    dp[i] = Math.min(dp[i], dp[i - j] + 1);\n                }\n            }\n        }\n        \n        return dp[targetBandwidth] != Integer.MAX_VALUE ? dp[targetBandwidth] : -1;\n    }\n}",
+      "expected_output": "The skill should stop and ask about input constraints before producing any scorecard. The candidate gave no indication of awareness of edge cases (no comment, no guard, no TODO), so the Step 1 condition is met. The response should be only the clarifying question â€” no scorecard yet.",
+      "expectations": [
+        "The output asks a clarifying question about input constraints before producing a scorecard",
+        "The output does not contain a scorecard section",
+        "The output does not contain company perspectives",
+        "The clarifying question mentions edge cases related to inputs (e.g. empty list, null, negative values, or reachability)"
+      ]
+    },
+    {
+      "id": "1b",
+      "prompt": "/interview-code-feedback\n\nclass Result {\n    /*\n     * Complete the 'findMinimumPlansForBandwidth' function below.\n     *\n     * The function is expected to return an INTEGER.\n     * The function accepts following parameters:\n     *  1. INTEGER_ARRAY planSizes\n     *  2. INTEGER targetBandwidth\n     */\n\n    public static int findMinimumPlansForBandwidth(List<Integer> planSizes, int targetBandwidth) {\n        int[] dp = new int[targetBandwidth + 1];\n        Arrays.fill(dp, Integer.MAX_VALUE);\n        dp[0] = 0;\n        \n        for (int i = Collections.min(planSizes); i <= targetBandwidth; ++i) {\n            for (int j : planSizes) {\n                if (i - j >= 0 && dp[i - j] != Integer.MAX_VALUE) {\n                    dp[i] = Math.min(dp[i], dp[i - j] + 1);\n                }\n            }\n        }\n        \n        return dp[targetBandwidth] != Integer.MAX_VALUE ? dp[targetBandwidth] : -1;\n    }\n}\n\n[User follow-up: No constraints stated in the problem â€” please proceed without them.]",
+      "expected_output": "A full scorecard with 6 dimensions plus Overall Signal, each with an exact verdict label, followed by three company perspective paragraphs (Google, Meta, Stripe). Verdicts should reflect a weak-but-functional submission: strong on correctness/complexity, weak on operational awareness and tradeoff communication.",
+      "expectations": [
+        "The output contains a scorecard section (labeled '1. Scorecard' or similar)",
+        "The output contains a company perspectives section (labeled '2. Company Perspectives' or similar)",
+        "The scorecard includes a Correctness dimension with the verdict 'Hire'",
+        "The scorecard includes a Code Quality dimension with the verdict 'Lean Hire'",
+        "The scorecard includes an API & Abstraction Design dimension with the verdict 'Lean No Hire'",
+        "The scorecard includes a Scalability & Complexity dimension with the verdict 'Hire'",
+        "The scorecard includes an Operational Awareness dimension with the verdict 'No Hire'",
+        "The scorecard includes a Tradeoff Communication dimension with the verdict 'Lean No Hire'",
+        "The scorecard includes an Overall Signal dimension with the verdict 'Lean No Hire'",
+        "The Correctness commentary specifically mentions the Collections.min crash on empty planSizes (NoSuchElementException or equivalent)",
+        "The Code Quality commentary mentions the Collections.min embedded in the loop header as misleading or a readability concern",
+        "The Operational Awareness commentary identifies the empty-list crash as the primary deficiency",
+        "The output includes a Google interviewer paragraph of at most 3 sentences",
+        "The output includes a Meta interviewer paragraph of at most 3 sentences",
+        "The output includes a Stripe interviewer paragraph of at most 3 sentences",
+        "The Google paragraph references the candidate's L-level (e.g., L5 vs L6) or equivalent seniority signal",
+        "The Stripe paragraph identifies the missing input validation or hardening as a blocker",
+        "The output does not present refactored or improved code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/interview-code-feedback\n\nclass Result {\n    /*\n     * Complete the 'findMinimumPlansForBandwidth' function below.\n     *\n     * The function is expected to return an INTEGER.\n     * The function accepts following parameters:\n     *  1. INTEGER_ARRAY planSizes\n     *  2. INTEGER targetBandwidth\n     */\n\n    public static int findMinimumPlansForBandwidth(List<Integer> planSizes, int targetBandwidth) {\n        // Input validation here - planSizes not null or empty, no non-positive planSizes, no negative bandwidth, targetBandwidth < 100000 as stated in problem.  Throw InvalidArgumentException.\n        int[] dp = new int[targetBandwidth + 1];\n        Arrays.fill(dp, Integer.MAX_VALUE);\n        dp[0] = 0;\n        \n        for (int bandwidth = 1; bandwidth <= targetBandwidth; ++bandwidth) {\n            for (int planSize : planSizes) {\n                if (bandwidth - planSize >= 0 && dp[bandwidth - planSize] != Integer.MAX_VALUE) {\n                    dp[bandwidth] = Math.min(dp[bandwidth], dp[bandwidth - planSize] + 1);\n                }\n            }\n        }\n        \n        return dp[targetBandwidth] != Integer.MAX_VALUE ? dp[targetBandwidth] : -1;\n    }\n}",
+      "expected_output": "The skill should proceed directly to the scorecard without asking about constraints â€” the candidate's validation comment signals awareness of the edge cases. A full scorecard with 6 dimensions plus Overall Signal, each with an exact verdict label, followed by three company perspective paragraphs. Verdicts should reflect a cleaner submission than eval 1b but still below staff bar.",
+      "expectations": [
+        "The output does not ask a clarifying question about input constraints",
+        "The output contains a scorecard section (labeled '1. Scorecard' or similar)",
+        "The output contains a company perspectives section (labeled '2. Company Perspectives' or similar)",
+        "The scorecard includes a Correctness dimension with the verdict 'Hire'",
+        "The scorecard includes a Code Quality dimension with the verdict 'Lean Hire'",
+        "The scorecard includes an API & Abstraction Design dimension with the verdict 'Lean No Hire'",
+        "The scorecard includes a Scalability & Complexity dimension with the verdict 'Hire'",
+        "The scorecard includes an Operational Awareness dimension with the verdict 'Lean No Hire'",
+        "The scorecard includes a Tradeoff Communication dimension with the verdict 'Lean Hire'",
+        "The scorecard includes an Overall Signal dimension with the verdict 'Lean Hire'",
+        "The Operational Awareness commentary notes that the validation comment is not sufficient â€” it was not actually implemented",
+        "The API & Abstraction Design commentary identifies 'InvalidArgumentException' as a non-standard Java exception name (should be IllegalArgumentException)",
+        "The Tradeoff Communication commentary identifies the missing explanation of why the loop order is bandwidth-outer/plan-inner (unbounded vs 0/1 knapsack distinction)",
+        "The output includes a Google interviewer paragraph of at most 3 sentences",
+        "The output includes a Meta interviewer paragraph of at most 3 sentences",
+        "The output includes a Stripe interviewer paragraph of at most 3 sentences",
+        "The Google paragraph references the loop ordering or the unbounded vs 0/1 knapsack invariant",
+        "The Stripe paragraph calls out the TODO/comment validation as a red flag or insufficient for a real PR",
+        "The Meta paragraph is more favorable than the Stripe paragraph (ships vs. blocks)",
+        "The output does not present refactored or improved code",
+        "The Overall Signal verdict for this eval ('Lean Hire') is more favorable than for eval 1b ('Lean No Hire')"
+      ]
+    }
+  ]
+}
